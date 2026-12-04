@@ -8,7 +8,7 @@ Module: PROG211 – Object-Oriented Programming 1
 Lecturer: Alusine Lavalie
 Institution: Limkokwing University of Creative Technology, Sierra Leone 
 Linked module: DCOMP114 – Database Systems (same project, database back end) 
-Licence MIT (see [‘LICENSE’](LICENSE)) 
+Licence MIT  
 
  Group members
 Saffie Ella Conteh      905005470
@@ -56,7 +56,7 @@ Roles: who can do what
 | Approve / reject / cancel, confirm payments, issue / renew / suspend permits, office reports | cannot | can | can|
 | Revoke permits, delete records, manage officers and fees, audit log, maintenance | cannot | cannot | can |
 
-Roles are enforced in three layers: the screens (hidden or disabled buttons), Python (‘Officer.can()’, ‘AppContext.require()’) and PostgreSQL (‘fn_has_permission()’ inside procedures and triggers). Full details: [‘docs/03_roles_and_features.md’](docs/03_roles_and_features.md).
+Roles are enforced in three layers: the screens (hidden or disabled buttons), Python (‘Officer.can()’, ‘AppContext.require()’) and PostgreSQL (‘fn_has_permission()’ inside procedures and triggers). 
 
 What makes this system unique
 
@@ -88,14 +88,14 @@ GUI (PyQt6) ‘gui/’ folder: forms, tables, and CRUD buttons connected to Post
 
 Database integration ‘db.py’ uses psycopg2 with ‘%s’ placeholders (protects against SQL injection) and calls our stored procedures, functions and views.
 
-The UML class diagram is in [‘docs/class_diagram.png’](docs/class_diagram.png), and a detailed explanation is in [‘docs/02_oop_design.md’](docs/02_oop_design.md).
+The UML class diagram is in the printed document
 
 
 4.	Digital Public Goods (DPG) alignment
 
 We followed the Digital Public Goods Standard so that any government office could reuse this system.
 
- DPG indicator | How this project meets it |
+ DPG indicator and how this project meets it 
 1.	Relevance to the SDGs: SDG 16 (Peace, Justice and Strong Institutions) transparent, accountable public services with a full audit trail. SDG 8 (Decent Work and Economic Growth): faster business licensing helps small traders formalize. SDG 11 (Sustainable Cities): building permits support planned, safer construction.
 
 2.	Open licensing: Released under the MIT licence (an approved open-source licence) 
@@ -103,8 +103,8 @@ We followed the Digital Public Goods Standard so that any government office coul
 4.	Platform independence: Built only on open-source tools (Python, PostgreSQL, psycopg2, PyQt6). Runs on Windows, Linux and macOS, with no paid software needed 
 5.	Documentation: This README, setup steps, design documents, ERD, UML class diagram, commented code and SQL test results. 
 6.	Data extraction (non-personal data): Data sits in a standard PostgreSQL database and can be exported to CSV; anonymous reports (revenue, workload, permit counts) come from SQL views. 
-7.	Privacy and applicable laws** | Only the personal data needed for a permit is collected. The password is kept out of the code (‘local_settings.py’, git-ignored). All queries use parameters, not joined strings. Sample data is fictional and some are not.
-8.	Open standards and best practice** | SQL (PostgreSQL), normalized to 3NF, PEP 8–style Python, a separate data layer (‘db.py’).
+7.	Privacy and applicable laws Only the personal data needed for a permit is collected. The password is kept out of the code (‘local_settings.py’, git-ignored). All queries use parameters, not joined strings. Sample data is fictional and some are not.
+8.	Open standards and best practice  SQL (PostgreSQL), normalized to 3NF, PEP 8–style Python, a separate data layer (‘db.py’).
 9.	Do no harm by design Rules are enforced twice, in Python and in database triggers, so invalid permits cannot be issued. Officers are deactivated rather than deleted, so history is never lost. Every status change is logged 
 
 Licence note: our own code is MIT-licensed. The libraries we use keep their own licences: PyQt6 (GPL v3), psycopg2 (LGPL) and PostgreSQL (PostgreSQL Licence). All of them are open source.
@@ -112,7 +112,7 @@ Licence note: our own code is MIT-licensed. The libraries we use keep their own 
 
 5.	Project structure
 
-‘’’
+'''
 permit-system/
 ├── main.py                  ← START HERE: runs the GUI app
 ├── main_console.py          ← text demo of every OOP concept (no GUI)
@@ -148,7 +148,7 @@ permit-system/
 │   └── 06_presentation_demo.sql ← live presentation demo
 │
 └── docs/                    ← design documents, diagrams, test results
-‘’’
+'''
 
 
 
@@ -255,27 +255,16 @@ Renew a revoked permit: BLOCKED by database -> Permit BL-2026-00006 is REVOKED a
 Set an invalid phone number: BLOCKED -> Phone must be a Sierra Leone number like +232 76 123 456.
 ‘’’
 
-GUI screenshots
-
-| Dashboard | Applications |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Applications](docs/screenshots/applications.png) |
-
-| Applicants | Permits |
-|---|---|
-|![Applicants](docs/screenshots/applicants.png) | ![Permits](docs/screenshots/permits.png) |
-
-
 9.	Limitations and future improvements
 
-- Two-factor login (an SMS code) for admin accounts.
-- SMS reminders to holders whose permits are about to expire.
-- Printing permits as PDF certificates with a QR code for verification.
-- A web or mobile version so applicants can apply and pay themselves.
-- Fees are realistic examples, not official government rates.
+ Two-factor login (an SMS code) for admin accounts.
+ SMS reminders to holders whose permits are about to expire.
+ Printing permits as PDF certificates with a QR code for verification.
+ A web or mobile version so applicants can apply and pay themselves.
+ Fees are realistic examples, not official government rates.
 
 
 10.	Licence
 
-This project is released under the MIT Licence. See [`LICENSE’](LICENSE).
+This project is released under the MIT Licence. 
 
