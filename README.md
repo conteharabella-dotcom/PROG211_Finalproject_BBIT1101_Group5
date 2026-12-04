@@ -10,7 +10,7 @@ Institution: Limkokwing University of Creative Technology, Sierra Leone
 Linked module: DCOMP114 – Database Systems (same project, database back end) 
 Licence MIT  
 
- Group members
+ Group members:
 Saffie Ella Conteh      905005470
 Joseph Robert Sumaila   905005710
 Francess Glennis Jones  905006191
