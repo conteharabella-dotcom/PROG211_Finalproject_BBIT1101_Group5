@@ -30,6 +30,7 @@ CREATE TABLE permit_types (
     type_name        VARCHAR(100)   NOT NULL,
     category         VARCHAR(20)    NOT NULL
                      CHECK (category IN ('BUSINESS', 'BUILDING', 'DRIVING')),
+    base_fee         NUMERIC(10,2)  NOT NULL CHECK (base_fee >= 0),
     validity_months  INT            NOT NULL CHECK (validity_months > 0),
     description      TEXT
 );
